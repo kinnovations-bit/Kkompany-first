@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light only;
+  --white: #ffffff;
+  --paper: #F5F0E8;
+  --paper2: #EDE8DF;
+  --ink: #1C1C1E;
+  --ink2: #2a2a2d;
+  --gray: #8a8a8f;
+  --lgray: #c8c8cc;
+  --orange: #FF4D00;
+  --orange2: #ff6620;
+  --bd: rgba(28,28,30,.1);
+  --bdd: rgba(28,28,30,.06);
+}
+
+html,
+body {
+  background-color: #ffffff !important;
+  color-scheme: light !important;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-jakarta), sans-serif;
+  background: #ffffff;
+  color: #1C1C1E;
+  cursor: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: #ffffff; }
+::-webkit-scrollbar-thumb { background: #FF4D00; border-radius: 1px; }
+
+/* Custom cursor */
+.cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: #FF4D00;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, background 0.3s;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid rgba(255, 77, 0, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-dot.hover {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 77, 0, 0.08);
+  border: 1.5px solid #FF4D00;
+}
+
+.cursor-ring.hover {
+  opacity: 0;
+}
+
+/* Ticker animation */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: flex;
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+
+/* Logo strip */
+@keyframes logostrip {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.logo-strip-track {
+  display: flex;
+  animation: logostrip 18s linear infinite;
+  align-items: center;
+}
+
+/* WhatsApp bounce */
+@keyframes wabounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.wa-bounce {
+  animation: wabounce 3s ease-in-out infinite;
+}
+
+/* Keyword cycling */
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.5); }
+}
+
+.blink-dot {
+  animation: blink-dot 2s infinite;
+}
+
+/* Section transitions */
+.section-enter {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.section-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.78s ease, transform 0.78s ease;
+}
+
+/* Orange gradient line */
+.gradient-line-orange {
+  background: linear-gradient(to right, #FF4D00, transparent);
+}
+
+/* Mobile cursor off */
+@media (max-width: 768px) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
